@@ -1,0 +1,230 @@
+@use "variables" as v;
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: v.$espaciado-md v.$espaciado-lg;
+  background-color: transparent;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: v.$color-texto-sobre-oscuro;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color v.$transicion;
+
+  &:hover {
+    color: v.$color-rosa-claro;
+  }
+}
+
+.main-nav__list a {
+  color: v.$color-texto-sobre-oscuro;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  transition:
+    color v.$transicion,
+    background-color v.$transicion;
+
+  &:hover {
+    color: v.$color-rosa-claro;
+    background-color: v.$color-rosa-suave;
+  }
+
+  &:active {
+    color: v.$color-cta;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-rosa-claro;
+    outline-offset: 2px;
+  }
+}
+
+.main-nav__list {
+  display: flex;
+  gap: v.$espaciado-nav;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav__list a {
+  color: v.$color-texto-sobre-oscuro;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  transition:
+    color v.$transicion,
+    background-color v.$transicion;
+
+  &:hover {
+    color: v.$color-texto-sobre-oscuro;
+    background-color: v.$color-rosa-suave;
+  }
+
+  &:active {
+    color: v.$color-rosa-cta;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-rosa-cta;
+    outline-offset: 2px;
+  }
+}
+
+// --- Botón hamburguesa (oculto en desktop) ---
+.main-nav__toggle {
+  display: none; // oculto por defecto (desktop)
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: background-color v.$transicion;
+
+  &:hover {
+    background-color: v.$color-rosa-suave;
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-rosa-claro;
+    outline-offset: 2px;
+  }
+}
+
+// Las 3 líneas del ícono
+.main-nav__hamburger {
+  display: block;
+  width: 24px;
+  height: 18px;
+  position: relative;
+
+  span {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: v.$color-texto-sobre-oscuro;
+    border-radius: 2px;
+    transition:
+      transform v.$transicion,
+      opacity v.$transicion;
+  }
+
+  // Posición de cada línea
+  span:nth-child(1) {
+    top: 0;
+  }
+  span:nth-child(2) {
+    top: 8px;
+  }
+  span:nth-child(3) {
+    top: 16px;
+  }
+}
+
+// Estado abierto: las líneas se transforman en ✕
+.main-nav__toggle[aria-expanded="true"] .main-nav__hamburger {
+  span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  span:nth-child(2) {
+    opacity: 0;
+  }
+  span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+}
+
+// --- Responsive: menú hamburguesa en móvil ---
+@media (max-width: 768px) {
+  .main-nav__toggle {
+    display: block;
+  }
+
+  .main-nav__list {
+    // ✅ Panel fijo que cubre toda la pantalla
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80%; // ocupa el 80% del ancho
+    max-width: 320px; // pero no más de 320px
+    height: 100vh;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 6rem; // espacio para no tapar el logo
+    gap: 0;
+    background-color: rgba(25, 12, 5, 0.97); // fondo oscuro sólido
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+    z-index: 200; // por encima del hero
+
+    // ✅ Animación: viene desde la izquierda (eje -X)
+    transform: translateX(-100%);
+    transition: transform v.$transicion ease-in-out;
+
+    // Estado abierto: se desliza a la posición normal
+    &.is-open {
+      transform: translateX(0);
+    }
+
+    a {
+      display: block;
+      padding: v.$espaciado-md;
+      text-align: left;
+      font-size: 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition:
+        background-color v.$transicion,
+        padding-left v.$transicion;
+
+      &:hover {
+        background-color: v.$color-rosa-suave;
+        padding-left: v.$espaciado-md + 0.5rem; // micro-movimiento al hover
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+.site-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: v.$espaciado-md v.$espaciado-lg;
+  background-color: transparent;
+}
+
+// Overlay oscuro que aparece cuando el menú móvil está abierto
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 150; // debajo del menú (200) pero encima del hero
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity v.$transicion,
+    visibility v.$transicion;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}

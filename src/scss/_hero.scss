@@ -1,0 +1,113 @@
+@use "variables" as v;
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background:
+    v.$overlay-hero,
+    url("../../src/assets/images/banner/hero.avif") center / cover no-repeat;
+}
+
+.hero__content {
+  flex: 1; // ocupa el espacio restante y centra el texto
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: v.$espaciado-sm;
+  padding: v.$espaciado-md;
+  text-align: center;
+}
+
+.hero__title {
+  font-size: v.$fuente-titulo;
+  color: v.$color-texto-sobre-oscuro; // BLANCO sobre el overlay
+  margin: 0;
+  line-height: 1.2;
+}
+
+.hero__subtitle {
+  font-size: v.$fuente-subtitulo;
+  color: v.$color-texto-secundario;
+  max-width: 65ch; // un poco más ancho para la frase larga
+  margin: 0;
+  line-height: 1.5;
+
+  strong {
+    color: v.$color-rosa-claro;
+    font-weight: 700;
+  }
+}
+
+.hero__cta {
+  display: inline-block;
+  margin-top: v.$espaciado-sm;
+  padding: v.$espaciado-sm v.$espaciado-md;
+  background-color: v.$color-rosa-cta;
+  color: v.$color-cta-texto;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition:
+    background-color v.$transicion,
+    transform v.$transicion;
+
+  &:hover {
+    background-color: v.$color-rosa-hover;
+    transform: translateY(-3px);
+  }
+
+  &:active {
+    background-color: v.$color-rosa-active;
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-rosa-claro;
+    outline-offset: 3px;
+  }
+}
+
+.hero__features {
+  display: flex;
+  flex-wrap: wrap; // ✅ en móvil se apilan solos, sin media query
+  justify-content: center;
+  align-items: center;
+  gap: v.$espaciado-md;
+  list-style: none;
+  margin: v.$espaciado-md 0;
+  padding: 0;
+}
+
+.hero__feature {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: v.$tamanio-badge;
+  height: v.$tamanio-badge;
+  border: v.$grosor-badge-borde solid v.$color-badge-borde;
+  border-radius: 50%;
+  color: v.$color-badge-borde; // ← el SVG hereda con currentColor
+  flex-shrink: 0; // el círculo no se aplasta en pantallas chicas
+}
+
+.hero__feature-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.hero__feature-text {
+  color: v.$color-badge-texto;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+}

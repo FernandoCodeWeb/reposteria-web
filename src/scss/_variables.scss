@@ -1,0 +1,48 @@
+// --- 1. Paleta base ---
+$color-primario: #8b4513; // Café chocolate
+$color-secundario: #d2691e; // Canela/Dorado
+$color-fondo: #fff8dc; // Crema suave
+$color-texto: #333333; // Gris oscuro para lectura
+
+// --- 2. Tipografía ---
+$fuente-principal: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+$fuente-titulo: clamp(2rem, 5vw, 3.5rem);
+$fuente-subtitulo: clamp(1rem, 2vw, 1.25rem);
+
+// --- 3. Espaciados ---
+$espaciado-sm: 1rem;
+$espaciado-md: 2rem;
+$espaciado-lg: 4rem;
+$espaciado-nav: 2.5rem;
+
+// --- 4. Colores del CTA (botón) ---
+$color-cta: #d2691e;
+$color-cta-hover: #a05222;
+$color-cta-active: #8b4513;
+$color-cta-texto: #ffffff;
+
+// --- 5. Overlay del hero ---
+$overlay-hero: linear-gradient(
+  to bottom,
+  rgba(25, 12, 5, 0.92) 0%,
+  rgba(25, 12, 5, 0.62) 35%,
+  rgba(25, 12, 5, 0.45) 100%
+);
+$color-texto-sobre-oscuro: #ffffff;
+$color-texto-secundario: rgba(255, 255, 255, 0.9);
+
+// --- 6. Paleta ROSA (¡antes de los badges!) ---
+$color-rosa-claro: #e8a4b8;
+$color-rosa-cta: #c77f8e;
+$color-rosa-hover: #b56a7a;
+$color-rosa-active: #9e5566;
+$color-rosa-suave: rgba(232, 164, 184, 0.15);
+
+// --- 7. Badges (usan el rosa ya definido arriba) ---
+$color-badge-borde: $color-rosa-claro;
+$color-badge-texto: $color-texto-sobre-oscuro;
+$tamanio-badge: 3.5rem;
+$grosor-badge-borde: 1px;
+
+// --- 8. Transiciones ---
+$transicion: 0.3s ease;

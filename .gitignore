@@ -1,0 +1,10 @@
+# Dependencias (NO se suben)
+node_modules/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# ✅ dist/ SÍ se versiona (GitHub Pages necesita el CSS compilado)
