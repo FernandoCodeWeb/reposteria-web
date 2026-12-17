@@ -12,6 +12,10 @@ $fuente-subtitulo: clamp(1rem, 2vw, 1.25rem);
 // --- Tipografía y transformaciones ---
 $fuente-mayusculas: uppercase;
 
+// --- Footer ---
+$color-footer-bg: #1a0f0a; // Café muy oscuro (casi negro) para contrastar
+$color-footer-text: #e5e5e5; // Gris muy claro para lectura cómoda
+
 // --- 3. Espaciados ---
 $espaciado-sm: 1rem;
 $espaciado-md: 2rem;

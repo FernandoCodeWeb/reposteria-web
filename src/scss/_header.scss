@@ -1,7 +1,7 @@
 @use "variables" as v;
 
 .site-header {
-  position: relative; // ✅ ancla para el menú absolute/fixed
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
