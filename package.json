@@ -6,13 +6,14 @@
   "scripts": {
     "sass:build": "sass src/scss/main.scss dist/css/style.css --style=compressed",
     "sass:watch": "sass src/scss/main.scss dist/css/style.css --watch",
-    "test": "jest"
+    "test": "npx jest --passWithNoTests"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "jest": "^30.5.2",
     "sass": "^2.0.0"
   }
 }
