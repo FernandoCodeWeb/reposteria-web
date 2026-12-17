@@ -5,37 +5,36 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  overflow: hidden; // ✅ corta el zoom del Ken Burns para que no se salga
-  // ❌ ya NO va background aquí: vive en ::before y ::after
+  overflow: hidden;
 }
 
-// --- Capa 1: imagen con efecto Ken Burns ---
+// --- Capa 1: imagen con Ken Burns DRAMÁTICO ---
 .hero::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -10%; // ✅ margen negativo para que el zoom no muestre bordes blancos
   background: url("../../src/assets/images/banner/hero.avif") center / cover
     no-repeat;
   z-index: -2;
-  animation: kenBurns 22s ease-in-out infinite alternate;
+  animation: kenBurns 40s ease-in-out infinite alternate;
 }
 
-// --- Capa 2: overlay degradado (para legibilidad) ---
+@keyframes kenBurns {
+  0% {
+    transform: scale(1.05) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.25) translate(-4%, 4%); // ✅ zoom + paneo visible
+  }
+}
+
+// --- Capa 2: overlay ---
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   background: v.$overlay-hero;
   z-index: -1;
-}
-
-@keyframes kenBurns {
-  0% {
-    transform: scale(1) translate(0, 0);
-  }
-  100% {
-    transform: scale(1.1) translate(-1.5%, 1.5%); // zoom sutil + paneo
-  }
 }
 
 .hero__content {
@@ -48,16 +47,22 @@
   padding: v.$espaciado-md;
   text-align: center;
 
-  // ✅ Entrada escalonada: cada hijo aparece en secuencia
   > * {
     opacity: 0;
-    transform: translateY(24px);
-    animation: fadeUp 0.8s ease forwards;
+    transform: translateY(50px); // ✅ más distancia
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; // ✅ easing dramático
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .hero__title {
-  animation-delay: 0.2s;
+  animation-delay: 0.3s;
   font-size: v.$fuente-titulo;
   color: v.$color-texto-sobre-oscuro;
   margin: 0;
@@ -65,7 +70,7 @@
 }
 
 .hero__subtitle {
-  animation-delay: 0.4s;
+  animation-delay: 0.6s;
   font-size: v.$fuente-subtitulo;
   color: v.$color-texto-secundario;
   max-width: 65ch;
@@ -79,7 +84,7 @@
 }
 
 .hero__features {
-  animation-delay: 0.6s;
+  animation-delay: 0.9s;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -91,7 +96,7 @@
 }
 
 .hero__cta {
-  animation-delay: 0.8s;
+  animation-delay: 1.2s;
   display: inline-block;
   margin-top: v.$espaciado-sm;
   padding: v.$espaciado-sm v.$espaciado-md;
@@ -120,14 +125,7 @@
   }
 }
 
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-// --- Badges (igual que antes) ---
+// --- Badges ---
 .hero__feature {
   display: flex;
   align-items: center;
@@ -156,22 +154,16 @@
   text-align: left;
 }
 
-// --- 🌟 ACCESIBILIDAD: respeta usuarios sensibles al movimiento ---
-@media (prefers-reduced-motion: reduce) {
-  .hero::before {
-    animation: none;
-  }
-  .hero__content > * {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
+// --- 🌟 ACCESIBILIDAD: COMENTADO TEMPORALMENTE PARA PROBAR ---
+// @media (prefers-reduced-motion: reduce) {
+//   .hero::before { animation: none; }
+//   .hero__content > * { animation: none; opacity: 1; transform: none; }
+// }
 
-// --- Ajuste móvil (tu encuadre de pugs) ---
+// --- Móvil ---
 @media (max-width: 768px) {
   .hero::before {
     background: url("../../src/assets/images/banner/hero.avif") 65% / cover
-      no-repeat; // ✅ ahora la posición vive en ::before
+      no-repeat;
   }
 }
