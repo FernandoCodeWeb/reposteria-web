@@ -5,13 +5,41 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background:
-    v.$overlay-hero,
-    url("../../src/assets/images/banner/hero.avif") center / cover no-repeat;
+  overflow: hidden; // ✅ corta el zoom del Ken Burns para que no se salga
+  // ❌ ya NO va background aquí: vive en ::before y ::after
+}
+
+// --- Capa 1: imagen con efecto Ken Burns ---
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../src/assets/images/banner/hero.avif") center / cover
+    no-repeat;
+  z-index: -2;
+  animation: kenBurns 22s ease-in-out infinite alternate;
+}
+
+// --- Capa 2: overlay degradado (para legibilidad) ---
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: v.$overlay-hero;
+  z-index: -1;
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate(-1.5%, 1.5%); // zoom sutil + paneo
+  }
 }
 
 .hero__content {
-  flex: 1; // ocupa el espacio restante y centra el texto
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,19 +47,28 @@
   gap: v.$espaciado-sm;
   padding: v.$espaciado-md;
   text-align: center;
+
+  // ✅ Entrada escalonada: cada hijo aparece en secuencia
+  > * {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.8s ease forwards;
+  }
 }
 
 .hero__title {
+  animation-delay: 0.2s;
   font-size: v.$fuente-titulo;
-  color: v.$color-texto-sobre-oscuro; // BLANCO sobre el overlay
+  color: v.$color-texto-sobre-oscuro;
   margin: 0;
   line-height: 1.2;
 }
 
 .hero__subtitle {
+  animation-delay: 0.4s;
   font-size: v.$fuente-subtitulo;
   color: v.$color-texto-secundario;
-  max-width: 65ch; // un poco más ancho para la frase larga
+  max-width: 65ch;
   margin: 0;
   line-height: 1.5;
 
@@ -41,7 +78,20 @@
   }
 }
 
+.hero__features {
+  animation-delay: 0.6s;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: v.$espaciado-md;
+  list-style: none;
+  margin: v.$espaciado-md 0;
+  padding: 0;
+}
+
 .hero__cta {
+  animation-delay: 0.8s;
   display: inline-block;
   margin-top: v.$espaciado-sm;
   padding: v.$espaciado-sm v.$espaciado-md;
@@ -70,23 +120,19 @@
   }
 }
 
-.hero__features {
-  display: flex;
-  flex-wrap: wrap; // ✅ en móvil se apilan solos, sin media query
-  justify-content: center;
-  align-items: center;
-  gap: v.$espaciado-md;
-  list-style: none;
-  margin: v.$espaciado-md 0;
-  padding: 0;
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+// --- Badges (igual que antes) ---
 .hero__feature {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
-
 .hero__feature-icon {
   display: flex;
   align-items: center;
@@ -95,15 +141,13 @@
   height: v.$tamanio-badge;
   border: v.$grosor-badge-borde solid v.$color-badge-borde;
   border-radius: 50%;
-  color: v.$color-badge-borde; // ← el SVG hereda con currentColor
-  flex-shrink: 0; // el círculo no se aplasta en pantallas chicas
+  color: v.$color-badge-borde;
+  flex-shrink: 0;
 }
-
 .hero__feature-icon svg {
   width: 1.5rem;
   height: 1.5rem;
 }
-
 .hero__feature-text {
   color: v.$color-badge-texto;
   font-size: 0.95rem;
@@ -112,11 +156,22 @@
   text-align: left;
 }
 
+// --- 🌟 ACCESIBILIDAD: respeta usuarios sensibles al movimiento ---
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+  .hero__content > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// --- Ajuste móvil (tu encuadre de pugs) ---
 @media (max-width: 768px) {
-  .hero {
-    min-height: 100vh;
-    background:
-      v.$overlay-hero,
-      url("../../src/assets/images/banner/hero.avif") 70% / cover no-repeat;
+  .hero::before {
+    background: url("../../src/assets/images/banner/hero.avif") 65% / cover
+      no-repeat; // ✅ ahora la posición vive en ::before
   }
 }
