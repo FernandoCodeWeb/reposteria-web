@@ -178,34 +178,72 @@
   }
 }
 
-// Móvil: 1 columna + franja de pugs más baja
+// Móvil: footer compacto, altura natural
 @media (max-width: 600px) {
   .footer {
-    padding: 3rem 1.5rem 0;
+    padding: 1.5rem 1rem 0;
   }
+
   .footer::before {
-    height: 110px; // ✅ franja compacta en móvil
+    height: 60px;
   }
+
   .footer__container {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1rem;
     text-align: center;
-    padding-bottom: 7rem;
+    padding-bottom: 2rem;
   }
+
   .footer__brand {
     grid-column: auto;
   }
+
+  .footer__logo {
+    height: 40px;
+  }
+
+  .footer__title {
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .footer__description,
+  .footer__contact {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
   .footer__links,
   .footer__contact,
   .footer__social {
     align-items: center;
-    justify-content: center;
+    gap: 0.5rem;
   }
+
   .footer__contact p {
     justify-content: center;
+    gap: 0.4rem;
   }
+
+  .footer__icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .footer__social a {
+    width: 34px;
+    height: 34px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
   .footer__bottom {
-    margin: 0 -1.5rem;
-    padding: 1rem 1.5rem;
+    margin: 0 -1rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.7rem;
   }
 }

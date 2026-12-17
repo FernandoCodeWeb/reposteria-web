@@ -8,11 +8,11 @@
   overflow: hidden;
 }
 
-// --- Capa 1: imagen con Ken Burns DRAMÁTICO ---
+// --- Capa 1: imagen con Ken Burns ---
 .hero::before {
   content: "";
   position: absolute;
-  inset: -10%; // ✅ margen negativo para que el zoom no muestre bordes blancos
+  inset: -10%;
   background: url("../../src/assets/images/banner/hero.avif") center / cover
     no-repeat;
   z-index: -2;
@@ -24,7 +24,7 @@
     transform: scale(1.05) translate(0, 0);
   }
   100% {
-    transform: scale(1.25) translate(-4%, 4%); // ✅ zoom + paneo visible
+    transform: scale(1.25) translate(-4%, 4%);
   }
 }
 
@@ -49,8 +49,8 @@
 
   > * {
     opacity: 0;
-    transform: translateY(50px); // ✅ más distancia
-    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; // ✅ easing dramático
+    transform: translateY(50px);
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }
 
@@ -107,12 +107,11 @@
   text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
+  text-transform: v.$fuente-mayusculas;
+  letter-spacing: 1px;
   transition:
     background-color v.$transicion,
     transform v.$transicion;
-
-  text-transform: v.$fuente-mayusculas;
-  letter-spacing: 1px;
 
   &:hover {
     background-color: v.$color-rosa-hover;
@@ -138,7 +137,7 @@
   transition: transform v.$transicion;
 
   &:hover {
-    transform: translateY(-4px); // El sello "flota" hacia arriba
+    transform: translateY(-4px);
   }
 
   &:hover .hero__feature-icon {
@@ -156,11 +155,11 @@
   border-radius: 50%;
   color: v.$color-badge-borde;
   flex-shrink: 0;
-}
 
-.hero__feature-icon svg {
-  width: 1.5rem;
-  height: 1.5rem;
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
 }
 
 .hero__feature-text {
@@ -173,15 +172,7 @@
   letter-spacing: 0.5px;
 }
 
-// --- Móvil ---
-@media (max-width: 768px) {
-  .hero::before {
-    background: url("../../src/assets/images/banner/hero.avif") 65% / cover
-      no-repeat;
-  }
-}
-
-// --- Indicador de scroll (flecha rebotando) ---
+// --- Indicador de scroll (NIVEL RAÍZ = desktop) ---
 .hero__scroll {
   position: absolute;
   bottom: v.$espaciado-md;
@@ -198,7 +189,7 @@
   }
 
   &:hover {
-    opacity: 1; // Se ilumina al pasar el mouse
+    opacity: 1;
   }
 }
 
@@ -212,7 +203,79 @@
   }
 }
 
-// --- 🌟 ACCESIBILIDAD: respeta usuarios sensibles al movimiento ---
+// --- Móvil: hero compacto, altura natural ---
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 3rem 1rem 4rem;
+  }
+
+  .hero::before {
+    background: url("../../src/assets/images/banner/hero.avif") 65% / cover
+      no-repeat;
+  }
+
+  .hero__title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    margin-bottom: 0.6rem;
+  }
+
+  .hero__subtitle {
+    font-size: clamp(0.85rem, 3vw, 1rem);
+    line-height: 1.35;
+    max-width: 38ch;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero__features {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 200px;
+    margin: 0.5rem auto;
+  }
+
+  .hero__feature {
+    justify-content: flex-start;
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  .hero__feature-icon {
+    width: 28px;
+    height: 28px;
+
+    svg {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+  }
+
+  .hero__feature-text {
+    font-size: 0.7rem;
+    line-height: 1.15;
+  }
+
+  .hero__cta {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+    width: 75%;
+    max-width: 240px;
+    margin-top: 1rem;
+  }
+
+  .hero__scroll {
+    bottom: 0.8rem;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero::before {
     animation: none;
