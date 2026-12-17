@@ -1,0 +1,29 @@
+@use "variables" as v;
+
+// Skip link: oculto hasta que recibe foco con Tab
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: v.$espaciado-sm;
+  z-index: 1000;
+  padding: v.$espaciado-sm v.$espaciado-md;
+  background-color: v.$color-primario;
+  color: v.$color-cta-texto;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: top v.$transicion;
+
+  &:focus {
+    top: 0;
+  }
+}
+
+// --- Scroll suave global ---
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 2rem;
+}

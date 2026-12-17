@@ -7,10 +7,36 @@
       name="description"
       content="Churrería y repostería artesanal Angie's Bakery. Churros, pasteles y postres hechos con amor."
     />
+    <!-- ⚡ Preload de la imagen LCP: el navegador la carga ANTES de leer el CSS -->
+    <link
+      rel="preload"
+      as="image"
+      href="src/assets/images/banner/hero.avif"
+      fetchpriority="high"
+    />
+
+    <!-- 📣 Open Graph: tarjeta al compartir en WhatsApp/Facebook -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Angie's Bakery | Churrería y Repostería"
+    />
+    <meta
+      property="og:description"
+      content="Recetas de familia, horneadas con paciencia. Churros, brownies y repostería artesanal."
+    />
+    <meta property="og:image" content="src/assets/images/banner/hero.avif" />
+
+    <!-- 🎨 Favicon -->
+    <link rel="icon" type="image/png" href="src/assets/images/logo/logo.png" />
+
     <link rel="stylesheet" href="dist/css/style.css" type="text/css" />
     <title>Angie's Bakery | Repostería & Churrería</title>
   </head>
   <body>
+    <!-- ♿ Skip link: solo visible al navegar con Tab -->
+    <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
     <main>
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <!-- Header integrado en el hero -->
@@ -122,6 +148,24 @@
 
           <a href="#menu" class="hero__cta">Ver nuestro menú</a>
         </div>
+
+        <!-- 🧭 Indicador de scroll (flecha hacia abajo) -->
+        <a
+          href="#nosotros"
+          class="hero__scroll"
+          aria-label="Bajar a la siguiente sección"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5v14M19 12l-7 7-7-7" />
+          </svg>
+        </a>
       </section>
     </main>
     <script type="module" src="src/js/main.js"></script>

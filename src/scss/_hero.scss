@@ -135,7 +135,17 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  transition: transform v.$transicion;
+
+  &:hover {
+    transform: translateY(-4px); // El sello "flota" hacia arriba
+  }
+
+  &:hover .hero__feature-icon {
+    background-color: v.$color-rosa-suave;
+  }
 }
+
 .hero__feature-icon {
   display: flex;
   align-items: center;
@@ -147,10 +157,12 @@
   color: v.$color-badge-borde;
   flex-shrink: 0;
 }
+
 .hero__feature-icon svg {
   width: 1.5rem;
   height: 1.5rem;
 }
+
 .hero__feature-text {
   color: v.$color-badge-texto;
   font-size: 0.95rem;
@@ -161,16 +173,56 @@
   letter-spacing: 0.5px;
 }
 
-// --- 🌟 ACCESIBILIDAD: COMENTADO TEMPORALMENTE PARA PROBAR ---
-// @media (prefers-reduced-motion: reduce) {
-//   .hero::before { animation: none; }
-//   .hero__content > * { animation: none; opacity: 1; transform: none; }
-// }
-
 // --- Móvil ---
 @media (max-width: 768px) {
   .hero::before {
     background: url("../../src/assets/images/banner/hero.avif") 65% / cover
       no-repeat;
+  }
+}
+
+// --- Indicador de scroll (flecha rebotando) ---
+.hero__scroll {
+  position: absolute;
+  bottom: v.$espaciado-md;
+  left: 50%;
+  transform: translateX(-50%);
+  color: v.$color-texto-sobre-oscuro;
+  opacity: 0.8;
+  transition: opacity v.$transicion;
+  animation: rebotar 2s ease-in-out infinite;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  &:hover {
+    opacity: 1; // Se ilumina al pasar el mouse
+  }
+}
+
+@keyframes rebotar {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(12px);
+  }
+}
+
+// --- 🌟 ACCESIBILIDAD: respeta usuarios sensibles al movimiento ---
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+  .hero__content > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .hero__scroll {
+    animation: none;
   }
 }
