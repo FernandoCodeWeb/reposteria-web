@@ -32,7 +32,6 @@
   padding: 0;
 }
 
-// ✅ UNA sola definición (antes tenías dos duplicadas)
 .main-nav__list a {
   color: v.$color-texto-sobre-oscuro;
   text-decoration: none;
@@ -42,6 +41,8 @@
   transition:
     color v.$transicion,
     background-color v.$transicion;
+  text-transform: v.$fuente-mayusculas;
+  letter-spacing: 0.5px;
 
   &:hover {
     color: v.$color-rosa-claro;
@@ -155,6 +156,7 @@
 
     a {
       display: block;
+      text-transform: v.$fuente-mayusculas;
       padding: v.$espaciado-md;
       text-align: left;
       font-size: 1.1rem;

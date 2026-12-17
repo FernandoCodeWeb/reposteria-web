@@ -67,6 +67,8 @@
   color: v.$color-texto-sobre-oscuro;
   margin: 0;
   line-height: 1.2;
+  text-transform: v.$fuente-mayusculas;
+  letter-spacing: 0.5px;
 }
 
 .hero__subtitle {
@@ -108,6 +110,9 @@
   transition:
     background-color v.$transicion,
     transform v.$transicion;
+
+  text-transform: v.$fuente-mayusculas;
+  letter-spacing: 1px;
 
   &:hover {
     background-color: v.$color-rosa-hover;
@@ -152,6 +157,8 @@
   font-weight: 600;
   line-height: 1.3;
   text-align: left;
+  text-transform: v.$fuente-mayusculas;
+  letter-spacing: 0.5px;
 }
 
 // --- 🌟 ACCESIBILIDAD: COMENTADO TEMPORALMENTE PARA PROBAR ---
