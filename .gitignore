@@ -1,10 +1,11 @@
-# Dependencias (NO se suben)
+# Dependencias
 node_modules/
+
+# Código compilado (lo genera GitHub Actions)
+dist/
 
 # Sistema / editor
 .DS_Store
 Thumbs.db
 .vscode/
 *.log
-
-# ✅ dist/ SÍ se versiona (GitHub Pages necesita el CSS compilado)
