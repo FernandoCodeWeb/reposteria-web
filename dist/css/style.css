@@ -102,6 +102,12 @@
   text-align: left;
 }
 
+@media (max-width: 768px) {
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, rgba(25, 12, 5, 0.92) 0%, rgba(25, 12, 5, 0.62) 35%, rgba(25, 12, 5, 0.45) 100%), url("../../src/assets/images/banner/hero.avif") 70% / cover no-repeat;
+  }
+}
 .site-header {
   display: flex;
   justify-content: space-between;
