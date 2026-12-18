@@ -60,7 +60,7 @@
   transition:
     color v.$transicion,
     background-color v.$transicion;
-  text-transform: v.$fuente-mayusculas;
+  text-transform: uppercase;
   letter-spacing: 0.5px;
 
   &:hover {
@@ -69,7 +69,7 @@
   }
 
   &:active {
-    color: v.$color-cta;
+    color: v.$color-rosa-cta;
   }
 
   &:focus-visible {
@@ -78,7 +78,6 @@
   }
 }
 
-// --- Botón hamburguesa (oculto en desktop) ---
 .main-nav__toggle {
   display: none;
   background: transparent;
@@ -140,7 +139,6 @@
   }
 }
 
-// --- Responsive: menú hamburguesa en móvil ---
 @media (max-width: 768px) {
   .site-header {
     padding: 1rem;
@@ -179,7 +177,7 @@
 
     a {
       display: block;
-      text-transform: v.$fuente-mayusculas;
+      text-transform: uppercase;
       padding: v.$espaciado-md;
       text-align: left;
       font-size: 1.1rem;
@@ -190,7 +188,7 @@
 
       &:hover {
         background-color: v.$color-rosa-suave;
-        padding-left: v.$espaciado-md + 0.5rem;
+        padding-left: calc(v.$espaciado-md + 0.5rem);
       }
 
       &:last-child {
@@ -200,7 +198,6 @@
   }
 }
 
-// --- Overlay oscuro (menú móvil abierto) ---
 .nav-overlay {
   position: fixed;
   top: 0;
