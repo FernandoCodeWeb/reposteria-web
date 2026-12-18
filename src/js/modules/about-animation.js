@@ -1,22 +1,26 @@
-export class AboutAnimation {
-  constructor(sectionSelector) {
+export class ScrollReveal {
+  constructor(sectionSelector, itemSelector) {
     this.section = document.querySelector(sectionSelector);
     if (!this.section) return;
 
-    this.elements = this.section.querySelectorAll(
-      ".about__title, .about__subtitle, .about__quote, .about__media, .about__divider",
-    );
+    this.items = this.section.querySelectorAll(itemSelector);
+    if (!this.items.length) return;
+
     this.observer = null;
     this.init();
   }
 
   init() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      this.elements.forEach((el) => el.classList.add("about__visible"));
+      this.items.forEach((el) =>
+        el.classList.add("empresas__visible", "about__visible"),
+      );
       return;
     }
 
-    this.elements.forEach((el) => el.classList.add("about__hidden"));
+    this.items.forEach((el) => {
+      el.classList.add("empresas__hidden", "about__hidden");
+    });
 
     this.observer = new IntersectionObserver(
       (entries) => {
@@ -27,18 +31,18 @@ export class AboutAnimation {
           }
         });
       },
-      { threshold: 0.2 },
+      { threshold: 0.15 },
     );
 
     this.observer.observe(this.section);
   }
 
   animate() {
-    this.elements.forEach((el, index) => {
+    this.items.forEach((el, index) => {
       setTimeout(() => {
-        el.classList.remove("about__hidden");
-        el.classList.add("about__visible");
-      }, index * 155);
+        el.classList.remove("empresas__hidden", "about__hidden");
+        el.classList.add("empresas__visible", "about__visible");
+      }, index * 120);
     });
   }
 

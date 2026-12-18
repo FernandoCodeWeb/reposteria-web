@@ -1,0 +1,156 @@
+@use "variables" as v;
+
+.empresas {
+  padding: 2rem 0 4rem;
+  background-color: v.$color-rosa-suave;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(26, 15, 10, 0.04) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 v.$espaciado-md;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  &__title {
+    font-family: v.$fuente-titulo;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    color: v.$color-primario;
+    margin: 0 0 0.5rem;
+    line-height: 1.2;
+  }
+
+  &__divider {
+    display: block;
+    width: 0;
+    height: 2px;
+    background-color: v.$color-rosa-cta;
+    margin: 1rem auto;
+    transition: width 0.8s ease 0.2s;
+  }
+
+  &__subtitle {
+    font-family: v.$fuente-subtitulo;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: v.$color-primario;
+    opacity: 0.75;
+    max-width: 60ch;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    background-color: v.$color-rosa-suave;
+    border-radius: 1rem;
+    text-align: center;
+    transition:
+      transform v.$transicion,
+      box-shadow v.$transicion,
+      background-color v.$transicion;
+
+    &:hover {
+      transform: translateY(-6px);
+      background-color: #fff;
+      box-shadow: 0 12px 32px rgba(26, 15, 10, 0.12);
+    }
+
+    &:hover .empresas__icon {
+      transform: scale(1.1);
+      color: v.$color-rosa-cta;
+    }
+  }
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    color: v.$color-primario;
+    transition:
+      transform v.$transicion,
+      color v.$transicion;
+  }
+
+  &__name {
+    font-family: v.$fuente-subtitulo;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: v.$color-primario;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  // Animación al scroll
+  &__hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  &__visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &__divider.empresas__visible {
+    width: 80px;
+  }
+
+  // Tablet
+  @media (max-width: 768px) {
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    &__header {
+      margin-bottom: 2rem;
+    }
+
+    &__card {
+      padding: 1.5rem 1rem;
+    }
+
+    &__icon {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  // Móvil
+  @media (max-width: 480px) {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__card {
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: left;
+    }
+  }
+}
