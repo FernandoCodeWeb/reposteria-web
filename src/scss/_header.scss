@@ -2,14 +2,29 @@
 
 .site-header {
   padding: 1rem 2rem;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background-color: transparent;
+  transition:
+    background-color v.$transicion,
+    backdrop-filter v.$transicion,
+    box-shadow v.$transicion;
 
   @media (max-width: 768px) {
     padding: 1rem;
+  }
+
+  &--scrolled {
+    background-color: rgba(25, 12, 5, 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
   }
 }
 
