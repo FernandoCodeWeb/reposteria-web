@@ -1,13 +1,14 @@
-// 🎨 Variables
+// Variables
 @use "variables" as v;
 
-// 🧱 Base global
+// Base global
 @use "base";
 
-// 🧩 Componentes (orden del DOM)
+// Componentes (orden del DOM)
 @use "header";
 @use "hero";
 @use "about_us";
 @use "empresas";
+@use "faq";
 @use "footer";
 @use "cta-float";

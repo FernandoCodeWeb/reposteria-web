@@ -1,6 +1,7 @@
 import { MobileMenu } from "./modules/mobile-menu.js";
 import { ScrollReveal } from "./modules/scroll-reveal.js";
 import { HeaderScroll } from "./modules/header-scroll.js";
+import { FaqAccordion } from "./modules/faq-accordion.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   new MobileMenu();
@@ -13,4 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
     ".empresas",
     ".empresas__title, .empresas__divider, .empresas__subtitle, .empresas__card",
   );
+  new ScrollReveal(
+    ".faq",
+    ".faq__title, .faq__divider, .faq__subtitle, .faq__item",
+  );
+  new FaqAccordion(".faq");
 });

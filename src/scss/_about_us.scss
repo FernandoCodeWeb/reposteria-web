@@ -38,11 +38,13 @@
 
   &__divider {
     display: block;
-    width: 0;
+    width: 80px;
     height: 2px;
     background-color: v.$color-rosa-cta;
     margin: 1rem 0;
-    transition: width 0.8s ease 0.2s;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s ease 0.3s;
   }
 
   &__subtitle {
@@ -59,8 +61,7 @@
     position: relative;
     max-width: 100%;
     margin: 0;
-    padding: 1.5rem;
-    padding-left: 1.5rem;
+    padding: 1.5rem 1.5rem 1.5rem 1.75rem;
     background-color: #fff;
     border-radius: 0.5rem;
     font-style: italic;
@@ -71,21 +72,28 @@
       transform v.$transicion,
       box-shadow v.$transicion;
 
+    // Borde lateral animado (reemplaza border-left)
     &::before {
       content: "";
       position: absolute;
       left: 0;
       top: 0;
       width: 4px;
-      height: 0;
+      height: 100%;
       background-color: v.$color-rosa-cta;
       border-radius: 2px;
-      transition: height 0.8s ease 0.4s;
+      transform: scaleY(0);
+      transform-origin: top center;
+      transition: transform 0.6s ease 0.4s;
     }
 
     &:hover {
       transform: translateY(-4px);
       box-shadow: 0 12px 24px rgba(26, 15, 10, 0.12);
+
+      &::before {
+        background-color: v.$color-rosa-hover;
+      }
     }
 
     p {
@@ -145,7 +153,7 @@
     box-shadow: 0 4px 12px rgba(26, 15, 10, 0.2);
   }
 
-  // Animación al scroll
+  // Animación al scroll (genérica)
   &__hidden {
     opacity: 0;
     transform: translateY(30px);
@@ -159,13 +167,18 @@
     transform: translateY(0);
   }
 
-  // Animaciones específicas cuando el elemento recibe la clase visible
-  &__divider.about__visible {
-    width: 80px;
+  // Divider: combina fade-up + scaleX
+  &__divider.about__hidden {
+    transform: translateY(30px) scaleX(0);
   }
 
+  &__divider.about__visible {
+    transform: translateY(0) scaleX(1);
+  }
+
+  // Quote: combina fade-up (en el elemento) + scaleY (en el pseudo)
   &__quote.about__visible::before {
-    height: 100%;
+    transform: scaleY(1);
   }
 
   // Tablet
