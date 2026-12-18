@@ -1,11 +1,16 @@
 @use "variables" as v;
 
 .site-header {
+  padding: 1rem 2rem;
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   background-color: transparent;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
 }
 
 .logo {
@@ -122,6 +127,10 @@
 
 // --- Responsive: menú hamburguesa en móvil ---
 @media (max-width: 768px) {
+  .site-header {
+    padding: 1rem;
+  }
+
   .logo img {
     height: v.$tamanio-logo-movil;
   }
