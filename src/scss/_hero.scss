@@ -8,7 +8,6 @@
   overflow: hidden;
 }
 
-// --- Capa 1: imagen con Ken Burns ---
 .hero::before {
   content: "";
   position: absolute;
@@ -28,7 +27,6 @@
   }
 }
 
-// --- Capa 2: overlay ---
 .hero::after {
   content: "";
   position: absolute;
@@ -43,7 +41,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.8rem;
   padding: v.$espaciado-md;
   text-align: center;
 
@@ -61,6 +59,39 @@
   }
 }
 
+// Badge de urgencia
+.hero__badge {
+  animation-delay: 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  background-color: rgba(248, 187, 208, 0.15);
+  border: 1px solid v.$color-rosa-cta;
+  border-radius: 50px;
+  color: v.$color-rosa-cta;
+  font-family: v.$fuente-mayusculas;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  animation:
+    fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    pulseBadge 2.5s ease-in-out 1.5s infinite;
+}
+
+@keyframes pulseBadge {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(236, 64, 122, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(236, 64, 122, 0);
+  }
+}
+
 .hero__title {
   animation-delay: 0.3s;
   font-family: v.$fuente-titulo;
@@ -70,6 +101,7 @@
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
 }
 
 .hero__subtitle {
@@ -80,6 +112,7 @@
   max-width: 65ch;
   margin: 0;
   line-height: 1.5;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
 
   strong {
     color: v.$color-rosa-claro;
@@ -92,37 +125,69 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   gap: v.$espaciado-md;
   list-style: none;
   margin: v.$espaciado-md 0;
   padding: 0;
 }
 
-.hero__cta {
+// Contenedor de acciones (doble CTA)
+.hero__actions {
   animation-delay: 1.2s;
-  display: inline-block;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
   margin-top: v.$espaciado-sm;
+}
+
+.hero__cta {
+  display: inline-block;
   padding: v.$espaciado-sm v.$espaciado-md;
-  background-color: v.$color-rosa-cta;
-  color: v.$color-cta-texto;
-  text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
+  text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 1px;
+  font-family: v.$fuente-subtitulo;
   transition:
     background-color v.$transicion,
-    transform v.$transicion;
+    transform v.$transicion,
+    box-shadow v.$transicion;
 
-  &:hover {
-    background-color: v.$color-rosa-hover;
-    transform: translateY(-3px);
+  &--primary {
+    background-color: v.$color-rosa-cta;
+    color: v.$color-cta-texto;
+    box-shadow: 0 4px 16px rgba(236, 64, 122, 0.35);
+
+    &:hover {
+      background-color: v.$color-rosa-hover;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(236, 64, 122, 0.45);
+    }
+
+    &:active {
+      background-color: v.$color-rosa-active;
+      transform: translateY(0);
+    }
   }
 
-  &:active {
-    background-color: v.$color-rosa-active;
-    transform: translateY(0);
+  &--secondary {
+    background-color: transparent;
+    color: v.$color-texto-sobre-oscuro;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: v.$color-texto-sobre-oscuro;
+      transform: translateY(-3px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
   }
 
   &:focus-visible {
@@ -131,7 +196,7 @@
   }
 }
 
-// --- Badges ---
+// Badges
 .hero__feature {
   display: flex;
   align-items: center;
@@ -174,7 +239,7 @@
   letter-spacing: 0.5px;
 }
 
-// --- Indicador de scroll ---
+// Scroll indicator
 .hero__scroll {
   position: absolute;
   bottom: v.$espaciado-md;
@@ -205,6 +270,14 @@
   }
 }
 
+// Parallax solo en desktop (evita bugs de iOS)
+@media (min-width: 768px) and (hover: hover) {
+  .hero::before {
+    background-attachment: fixed;
+  }
+}
+
+// Móvil
 @media (max-width: 768px) {
   .hero {
     min-height: auto;
@@ -217,61 +290,76 @@
   }
 
   .hero__content {
-    padding: 1rem;
-    gap: 0.8rem;
+    padding: 1.5rem 1rem;
+    gap: 0.9rem;
+  }
+
+  .hero__badge {
+    display: none;
   }
 
   .hero__title {
-    font-size: clamp(1.5rem, 7vw, 2rem);
+    font-size: clamp(1.7rem, 8.5vw, 2.6rem);
+    white-space: nowrap;
+    letter-spacing: 0;
     margin-bottom: 0.4rem;
   }
 
   .hero__subtitle {
-    font-size: clamp(0.85rem, 3.5vw, 1rem);
-    line-height: 1.4;
-    max-width: 38ch;
+    font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+    line-height: 1.55;
+    max-width: 34ch;
     margin-bottom: 0.6rem;
   }
 
   .hero__features {
     flex-direction: column;
-    gap: 0.4rem;
+    align-items: center;
+    gap: 0.7rem;
     margin: 0.6rem 0;
   }
 
   .hero__feature {
-    gap: 0.4rem;
+    gap: 0.6rem;
   }
 
   .hero__feature-icon {
-    width: 28px;
-    height: 28px;
+    width: 36px;
+    height: 36px;
 
     svg {
-      width: 0.9rem;
-      height: 0.9rem;
+      width: 1.1rem;
+      height: 1.1rem;
     }
   }
 
   .hero__feature-text {
-    font-size: 0.7rem;
-    line-height: 1.15;
+    font-size: 0.82rem;
+    line-height: 1.25;
   }
 
-  .hero__cta {
-    padding: 0.7rem 1.2rem;
-    font-size: 0.85rem;
-    width: 75%;
-    max-width: 240px;
-    margin-top: 0.8rem;
+  .hero__actions {
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+
+  .hero__cta--secondary {
+    display: none;
+  }
+
+  .hero__cta--primary {
+    width: 100%;
+    max-width: 340px;
+    padding: 1rem 1.2rem;
+    font-size: 0.92rem;
   }
 
   .hero__scroll {
-    bottom: 0.8rem;
+    bottom: 1rem;
 
     svg {
-      width: 16px;
-      height: 16px;
+      width: 20px;
+      height: 20px;
     }
   }
 }
@@ -284,6 +372,9 @@
     animation: none;
     opacity: 1;
     transform: none;
+  }
+  .hero__badge {
+    animation: none;
   }
   .hero__scroll {
     animation: none;

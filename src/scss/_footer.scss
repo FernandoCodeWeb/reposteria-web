@@ -38,7 +38,7 @@
   position: relative;
   z-index: 2;
   padding-bottom: 9rem;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -59,7 +59,7 @@
 }
 
 .footer__logo {
-  height: 70px;
+  height: 95px;
   width: auto;
   margin-bottom: 1rem;
 }
@@ -200,7 +200,7 @@
   }
 
   .footer__logo {
-    height: 35px;
+    height: 80px;
     margin-bottom: 0.4rem;
   }
 
