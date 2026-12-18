@@ -1,0 +1,204 @@
+@use "variables" as v;
+
+.about {
+  padding: 4rem 0;
+  overflow: hidden;
+  background: linear-gradient(to bottom, v.$color-rosa-suave 0%, #fff 100%);
+
+  &__container {
+    max-width: 1400px;
+    padding: 0 v.$espaciado-md;
+    margin: 0 auto;
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+    grid-template-areas:
+      "content"
+      "media";
+  }
+
+  &__content {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__header {
+    margin-bottom: 1.5rem;
+  }
+
+  &__title {
+    font-family: v.$fuente-titulo;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    color: v.$color-primario;
+    margin: 0 0 0.5rem;
+    line-height: 1.2;
+  }
+
+  &__divider {
+    display: block;
+    width: 0;
+    height: 2px;
+    background-color: v.$color-rosa-cta;
+    margin: 1rem 0;
+    transition: width 0.8s ease 0.2s;
+  }
+
+  &__subtitle {
+    font-family: v.$fuente-subtitulo;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: v.$color-rosa-claro;
+    font-weight: 500;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__quote {
+    position: relative;
+    max-width: 100%;
+    margin: 0;
+    padding: 1.5rem;
+    padding-left: 1.5rem;
+    background-color: #fff;
+    border-radius: 0.5rem;
+    font-style: italic;
+    color: v.$color-primario;
+    line-height: 1.7;
+    box-shadow: 0 4px 12px rgba(26, 15, 10, 0.06);
+    transition:
+      transform v.$transicion,
+      box-shadow v.$transicion;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 0;
+      background-color: v.$color-rosa-cta;
+      border-radius: 2px;
+      transition: height 0.8s ease 0.4s;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(26, 15, 10, 0.12);
+    }
+
+    p {
+      margin: 0 0 1rem;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+    }
+  }
+
+  &__cite {
+    font-style: normal;
+    font-weight: 600;
+    color: v.$color-rosa-cta;
+    font-size: 0.95rem;
+  }
+
+  &__media {
+    position: relative;
+    grid-area: media;
+    margin: 0;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px rgba(26, 15, 10, 0.15);
+      object-fit: cover;
+      object-position: 60% 15%;
+      aspect-ratio: 1 / 1;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      background: v.$color-rosa-cta;
+      border-radius: 50%;
+      z-index: -1;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    background: v.$color-primario;
+    color: v.$color-texto-sobre-oscuro;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-family: v.$fuente-mayusculas;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(26, 15, 10, 0.2);
+  }
+
+  // Animación al scroll
+  &__hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  &__visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  // Animaciones específicas cuando el elemento recibe la clase visible
+  &__divider.about__visible {
+    width: 80px;
+  }
+
+  &__quote.about__visible::before {
+    height: 100%;
+  }
+
+  // Tablet
+  @media (min-width: 600px) {
+    &__container {
+      gap: 3rem;
+    }
+
+    &__media img {
+      aspect-ratio: 4 / 3;
+      border-radius: 2rem;
+    }
+  }
+
+  // Desktop
+  @media (min-width: 768px) {
+    &__container {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "content media";
+      gap: 4rem;
+    }
+
+    &__media img {
+      aspect-ratio: 4 / 3;
+      max-width: 450px;
+      border-radius: 2rem;
+    }
+  }
+
+  // Desktop grande
+  @media (min-width: 1200px) {
+    &__media img {
+      max-width: 100%;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { MobileMenu } from "./modules/mobile-menu.js";
+import { AboutAnimation } from "./modules/about-animation.js";
 
-// Inicializar cuando el DOM esté listo
 document.addEventListener("DOMContentLoaded", () => {
   new MobileMenu();
+  new AboutAnimation("#nosotros");
 });

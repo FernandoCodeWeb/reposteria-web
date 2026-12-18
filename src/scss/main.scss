@@ -1,26 +1,11 @@
-// 1. Importar variables (el guion bajo _ indica que es un parcial)
-@use "variables";
-@use "hero";
+// 🎨 Variables
+@use "variables" as v;
+
+// 🧱 Base global
 @use "base";
+
+// 🧩 Componentes (orden del DOM)
 @use "header";
+@use "hero";
+@use "about_us";
 @use "footer";
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-// 2. Estilos base de prueba
-body {
-  background-color: variables.$color-fondo;
-  color: variables.$color-texto;
-  font-family: variables.$fuente-principal;
-}
-
-h1 {
-  color: variables.$color-primario;
-  text-align: center;
-}

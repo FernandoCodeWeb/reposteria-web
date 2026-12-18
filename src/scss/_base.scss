@@ -1,6 +1,45 @@
 @use "variables" as v;
 
-// Skip link: oculto hasta que recibe foco con Tab
+// ============================================
+// 1. RESET UNIVERSAL
+// ============================================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+// ============================================
+// 2. BODY
+// ============================================
+body {
+  background-color: v.$color-rosa-suave;
+  color: v.$color-primario;
+  font-family: v.$fuente-subtitulo;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ============================================
+// 3. TIPOGRAFÍA BASE
+// ============================================
+h1,
+h2,
+h3 {
+  color: v.$color-primario;
+  line-height: 1.2;
+  font-family: v.$fuente-titulo;
+}
+
+h1 {
+  text-align: center;
+}
+
+// ============================================
+// 4. SKIP LINK
+// ============================================
 .skip-link {
   position: absolute;
   top: -100%;
@@ -19,7 +58,9 @@
   }
 }
 
-// --- Scroll suave global ---
+// ============================================
+// 5. SCROLL SUAVE
+// ============================================
 html {
   scroll-behavior: smooth;
 }
