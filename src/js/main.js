@@ -3,20 +3,24 @@ import { ScrollReveal } from "./modules/scroll-reveal.js";
 import { HeaderScroll } from "./modules/header-scroll.js";
 import { FaqAccordion } from "./modules/faq-accordion.js";
 import { AutoDarkMode } from "./modules/auto-dark-mode.js";
+import { SnowEffect } from "./modules/snow-effect.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Modo oscuro automático (primero, para que el resto se renderice bien)
+  // 1. Modo oscuro automático
   new AutoDarkMode({
     darkStart: 19,
     darkEnd: 7,
     checkInterval: 60000,
   });
 
-  // 2. Navegación y header
+  // 2. Nieve navideña en el hero (solo diciembre-enero)
+  new SnowEffect("#hero-snow");
+
+  // 3. Navegación y header
   new MobileMenu();
   new HeaderScroll(".site-header");
 
-  // 3. Animaciones al scroll
+  // 4. Animaciones al scroll
   new ScrollReveal(
     ".about",
     ".about__title, .about__divider, .about__subtitle, .about__quote, .about__media",
@@ -30,10 +34,10 @@ document.addEventListener("DOMContentLoaded", () => {
     ".faq__title, .faq__divider, .faq__subtitle, .faq__item",
   );
 
-  // 4. Acordeón FAQ
+  // 5. Acordeón FAQ
   new FaqAccordion(".faq");
 
-  // 5. Año dinámico en el footer
+  // 6. Año dinámico en el footer
   const footerYear = document.getElementById("footer-year");
   if (footerYear) {
     footerYear.textContent = new Date().getFullYear();
