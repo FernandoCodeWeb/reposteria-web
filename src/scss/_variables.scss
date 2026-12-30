@@ -57,3 +57,31 @@ $transicion: 0.3s ease;
 // --- Logo ---
 $tamanio-logo: 90px;
 $tamanio-logo-movil: 75px; // en pantallas chicas se reduce
+
+// ============================================
+// 🌗 SISTEMA DE TEMAS
+// ============================================
+
+:root {
+  --bg-principal: #ffffff;
+  --bg-secundario: #fff8dc;
+  --bg-tarjeta: #ffffff;
+  --texto-principal: #333333;
+  --sombra-suave: 0 4px 16px rgba(139, 69, 19, 0.08);
+  --sombra-media: 0 8px 24px rgba(139, 69, 19, 0.12);
+  --bg-input: #fafafa;
+  --placeholder: rgba(139, 69, 19, 0.5);
+  --border-input: #e5e5e5;
+}
+
+body.modo-oscuro {
+  --bg-principal: #100802e3;
+  --bg-secundario: #2a1b15;
+  --bg-tarjeta: #3d2820;
+  --texto-principal: #f5f5f5;
+  --sombra-suave: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --sombra-media: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --bg-input: #4a352a;
+  --placeholder: rgba(245, 245, 245, 0.55);
+  --border-input: #6b4a3a;
+}

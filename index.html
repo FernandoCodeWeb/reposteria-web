@@ -251,23 +251,6 @@
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <circle cx="12" cy="8" r="6" />
-                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
-              </svg>
-              <span class="empresas__name">Campo Militar</span>
-            </li>
-
-            <li class="empresas__card">
-              <svg
-                class="empresas__icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
                 <path
                   d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4z"
                 />
@@ -458,45 +441,7 @@
                     >efectivo, transferencia bancaria, tarjeta de
                     débito/crédito</strong
                   >
-                  y pagos mediante plataformas digitales. Para pedidos grandes
-                  solicitamos 50% de anticipo.
-                </p>
-              </div>
-            </li>
-
-            <li class="faq__item">
-              <button
-                class="faq__trigger"
-                aria-expanded="false"
-                aria-controls="faq-5"
-              >
-                <span class="faq__question"
-                  >¿Tienen opciones sin azúcar o para alérgicos?</span
-                >
-                <svg
-                  class="faq__chevron"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </button>
-              <div
-                class="faq__panel"
-                id="faq-5"
-                role="region"
-                aria-labelledby="faq-q-5"
-              >
-                <p class="faq__answer" id="faq-q-5">
-                  Contamos con opciones <strong>sin azúcar añadida</strong> y
-                  podemos adaptar recetas para intolerancias comunes (lactosa,
-                  gluten). Avísanos al hacer tu pedido para prepararlo con los
-                  ingredientes adecuados.
+                  . Para pedidos grandes solicitamos 50% de anticipo.
                 </p>
               </div>
             </li>
@@ -541,6 +486,62 @@
         </div>
       </section>
     </main>
+
+    <!-- Sección de Contacto -->
+    <section class="contacto" id="contacto" aria-labelledby="contacto-title">
+      <div class="contacto__container">
+        <header class="contacto__header">
+          <h2 class="contacto__title" id="contacto-title">Contáctanos</h2>
+          <span class="contacto__divider" aria-hidden="true"></span>
+          <p class="contacto__subtitle">
+            ¿Tienes un evento especial o un pedido grande? Escríbenos y te
+            respondemos en menos de 24 horas.
+          </p>
+        </header>
+
+        <form class="contacto__form" id="contact-form" action="#" method="POST">
+          <div class="contacto__group">
+            <label for="nombre" class="contacto__label">Nombre completo</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              class="contacto__input"
+              required
+              placeholder="Tu nombre"
+            />
+          </div>
+
+          <div class="contacto__group">
+            <label for="email" class="contacto__label"
+              >Correo electrónico</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="contacto__input"
+              required
+              placeholder="tucorreo@ejemplo.com"
+            />
+          </div>
+
+          <div class="contacto__group">
+            <label for="mensaje" class="contacto__label">Mensaje</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              class="contacto__input contacto__textarea"
+              required
+              placeholder="Cuéntanos sobre tu pedido..."
+              rows="5"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="contacto__btn">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
 
     <footer class="footer">
       <div class="footer__container">

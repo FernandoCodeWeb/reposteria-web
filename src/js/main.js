@@ -2,10 +2,21 @@ import { MobileMenu } from "./modules/mobile-menu.js";
 import { ScrollReveal } from "./modules/scroll-reveal.js";
 import { HeaderScroll } from "./modules/header-scroll.js";
 import { FaqAccordion } from "./modules/faq-accordion.js";
+import { AutoDarkMode } from "./modules/auto-dark-mode.js";
 
 document.addEventListener("DOMContentLoaded", () => {
+  // 1. Modo oscuro automático (primero, para que el resto se renderice bien)
+  new AutoDarkMode({
+    darkStart: 19,
+    darkEnd: 7,
+    checkInterval: 60000,
+  });
+
+  // 2. Navegación y header
   new MobileMenu();
   new HeaderScroll(".site-header");
+
+  // 3. Animaciones al scroll
   new ScrollReveal(
     ".about",
     ".about__title, .about__divider, .about__subtitle, .about__quote, .about__media",
@@ -18,7 +29,13 @@ document.addEventListener("DOMContentLoaded", () => {
     ".faq",
     ".faq__title, .faq__divider, .faq__subtitle, .faq__item",
   );
-  new FaqAccordion(".faq");
-});
 
-document.getElementById("footer-year").textContent = new Date().getFullYear();
+  // 4. Acordeón FAQ
+  new FaqAccordion(".faq");
+
+  // 5. Año dinámico en el footer
+  const footerYear = document.getElementById("footer-year");
+  if (footerYear) {
+    footerYear.textContent = new Date().getFullYear();
+  }
+});

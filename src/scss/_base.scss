@@ -15,11 +15,14 @@
 // 2. BODY
 // ============================================
 body {
-  background-color: v.$color-rosa-suave;
-  color: v.$color-primario;
+  background-color: var(--bg-principal, v.$color-rosa-suave);
+  color: var(--texto-principal, v.$color-primario);
   font-family: v.$fuente-subtitulo;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
 }
 
 // ============================================
@@ -28,9 +31,10 @@ body {
 h1,
 h2,
 h3 {
-  color: v.$color-primario;
+  color: var(--texto-principal, v.$color-primario);
   line-height: 1.2;
   font-family: v.$fuente-titulo;
+  transition: color 0.5s ease;
 }
 
 h1 {
@@ -67,4 +71,44 @@ html {
 
 section[id] {
   scroll-margin-top: 2rem;
+}
+
+// ============================================
+// 6. INDICADOR DE TEMA
+// ============================================
+.theme-indicator {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  width: 40px;
+  height: 40px;
+  background-color: var(--bg-tarjeta, #ffffff);
+  color: var(--texto-principal, #333333);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: var(--sombra-suave, 0 4px 16px rgba(0, 0, 0, 0.1));
+  z-index: 997;
+  opacity: 0.6;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+.theme-indicator:hover {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .theme-indicator {
+    bottom: 5.5rem;
+    left: 1rem;
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
 }

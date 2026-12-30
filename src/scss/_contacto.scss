@@ -1,0 +1,135 @@
+@use "variables" as v;
+
+.contacto {
+  padding: 4rem 0;
+  background-color: var(--bg-secundario, #fff8dc);
+  transition: background-color 0.5s ease;
+
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 v.$espaciado-md;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  &__title {
+    font-family: v.$fuente-titulo;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    color: var(--texto-principal, v.$color-primario);
+    margin: 0 0 0.5rem;
+    line-height: 1.2;
+    transition: color 0.5s ease;
+  }
+
+  &__divider {
+    display: block;
+    width: 80px;
+    height: 2px;
+    background-color: v.$color-rosa-cta;
+    margin: 1rem auto;
+  }
+
+  &__subtitle {
+    font-family: v.$fuente-subtitulo;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: var(--texto-principal, v.$color-primario);
+    opacity: 0.8;
+    // max-width: 60ch;
+    margin: 0 auto;
+    line-height: 1.5;
+    transition: color 0.5s ease;
+  }
+
+  &__form {
+    background-color: var(--bg-tarjeta, #ffffff);
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--sombra-media, 0 8px 24px rgba(0, 0, 0, 0.1));
+    transition:
+      background-color 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+
+  &__group {
+    margin-bottom: 1.5rem;
+  }
+
+  &__label {
+    display: block;
+    font-family: v.$fuente-subtitulo;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--texto-principal, v.$color-primario);
+    margin-bottom: 0.5rem;
+    transition: color 0.5s ease;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--border-input, #e5e5e5);
+    border-radius: 8px;
+    background-color: var(--bg-input, #fafafa);
+    color: var(--texto-principal, v.$color-primario);
+    font-family: inherit;
+    font-size: 1rem;
+    transition:
+      border-color 0.3s ease,
+      background-color 0.5s ease,
+      color 0.5s ease,
+      box-shadow 0.3s ease;
+
+    &::placeholder {
+      color: var(--placeholder, rgba(139, 69, 19, 0.5));
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: v.$color-rosa-cta;
+      box-shadow: 0 0 0 3px rgba(199, 127, 142, 0.2);
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  &__btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: v.$color-rosa-cta;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: v.$fuente-subtitulo;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition:
+      background-color v.$transicion,
+      transform v.$transicion;
+
+    &:hover {
+      background-color: v.$color-rosa-hover;
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 768px) {
+    &__form {
+      padding: 1.5rem;
+    }
+  }
+}

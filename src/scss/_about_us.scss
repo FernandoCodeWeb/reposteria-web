@@ -3,7 +3,13 @@
 .about {
   padding: 4rem 0;
   overflow: hidden;
-  background: linear-gradient(to bottom, v.$color-rosa-suave 0%, #fff 100%);
+  // Fondo adaptativo
+  background: linear-gradient(
+    to bottom,
+    var(--bg-secundario, v.$color-rosa-suave) 0%,
+    var(--bg-principal, #fff) 100%
+  );
+  transition: background 0.5s ease;
 
   &__container {
     max-width: 1400px;
@@ -31,9 +37,11 @@
   &__title {
     font-family: v.$fuente-titulo;
     font-size: clamp(1.75rem, 4vw, 2.5rem);
-    color: v.$color-primario;
+    // Texto adaptativo
+    color: var(--texto-principal, v.$color-primario);
     margin: 0 0 0.5rem;
     line-height: 1.2;
+    transition: color 0.5s ease;
   }
 
   &__divider {
@@ -62,17 +70,19 @@
     max-width: 100%;
     margin: 0;
     padding: 1.5rem 1.5rem 1.5rem 1.75rem;
-    background-color: #fff;
+    // Tarjeta adaptativa
+    background-color: var(--bg-tarjeta, #fff);
     border-radius: 0.5rem;
     font-style: italic;
-    color: v.$color-primario;
+    color: var(--texto-principal, v.$color-primario);
     line-height: 1.7;
-    box-shadow: 0 4px 12px rgba(26, 15, 10, 0.06);
+    box-shadow: var(--sombra-suave, 0 4px 12px rgba(26, 15, 10, 0.06));
     transition:
       transform v.$transicion,
-      box-shadow v.$transicion;
+      box-shadow v.$transicion,
+      background-color 0.5s ease,
+      color 0.5s ease;
 
-    // Borde lateral animado (reemplaza border-left)
     &::before {
       content: "";
       position: absolute;
@@ -89,7 +99,7 @@
 
     &:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(26, 15, 10, 0.12);
+      box-shadow: var(--sombra-media, 0 12px 24px rgba(26, 15, 10, 0.12));
 
       &::before {
         background-color: v.$color-rosa-hover;
@@ -119,7 +129,7 @@
       height: auto;
       display: block;
       border-radius: 1.5rem;
-      box-shadow: 0 10px 30px rgba(26, 15, 10, 0.15);
+      box-shadow: var(--sombra-media, 0 10px 30px rgba(26, 15, 10, 0.15));
       object-fit: cover;
       object-position: 60% 15%;
       aspect-ratio: 1 / 1;
@@ -153,7 +163,7 @@
     box-shadow: 0 4px 12px rgba(26, 15, 10, 0.2);
   }
 
-  // Animación al scroll (genérica)
+  // Animación al scroll
   &__hidden {
     opacity: 0;
     transform: translateY(30px);
@@ -167,7 +177,6 @@
     transform: translateY(0);
   }
 
-  // Divider: combina fade-up + scaleX
   &__divider.about__hidden {
     transform: translateY(30px) scaleX(0);
   }
@@ -176,7 +185,6 @@
     transform: translateY(0) scaleX(1);
   }
 
-  // Quote: combina fade-up (en el elemento) + scaleY (en el pseudo)
   &__quote.about__visible::before {
     transform: scaleY(1);
   }
